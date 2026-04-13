@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Thư viện sách AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  font-family: Arial;
+  margin: 0;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  text-align: center;
+}
+
+h1 { margin: 20px; }
+
+input {
+  width: 85%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  color: black;
+  border-radius: 15px;
+  padding: 20px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.title {
+  font-weight: bold;
+  color: #764ba2;
+}
+
+#detail {
+  display: none;
+  padding: 20px;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 12px;
+  background: #ff9800;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📚 Thư viện sách thông minh</h1>
+<p>Quét QR → mở web → chọn sách</p>
+
+<input type="text" placeholder="🔍 Tìm sách..." onkeyup="searchBook(this.value)">
+
+<div id="list" class="grid"></div>
+<div id="detail"></div>
+
+<script>
+const books = [
+  {
+    title: "Atomic Habits",
+    summary: "Cuốn sách giúp bạn xây dựng thói quen tốt bằng những thay đổi nhỏ mỗi ngày.",
+    suggest: ["Deep Work", "7 Habits"]
+  },
+  {
+    title: "Đắc Nhân Tâm",
+    summary: "Dạy cách giao tiếp và thuyết phục người khác bằng sự chân thành.",
+    suggest: ["Quẳng gánh lo đi"]
+  },
+  {
+    title: "Tuổi trẻ đáng giá bao nhiêu",
+    summary: "Truyền cảm hứng sống hết mình và không hối tiếc.",
+    suggest: ["Trên đường băng"]
+  },
+  {
+    title: "Nhà giả kim",
+    summary: "Hành trình theo đuổi ước mơ và định mệnh của mỗi người.",
+    suggest: ["Life of Pi"]
+  },
+  {
+    title: "Deep Work",
+    summary: "Hướng dẫn cách tập trung sâu để đạt hiệu suất cao.",
+    suggest: ["Atomic Habits"]
+  },
+  {
+    title: "7 Habits",
+    summary: "7 thói quen giúp bạn thành công và phát triển bản thân.",
+    suggest: ["Atomic Habits"]
+  }
+];
+
+// Hiển thị danh sách
+function showBooks(list) {
+  let html = "";
+  list.forEach((b, i) => {
+    html += `
+      <div class="card" onclick="showDetail(${i})">
+        <div class="title">${b.title}</div>
+      </div>
+    `;
+  });
+  document.getElementById("list").innerHTML = html;
+}
+
+// Xem chi tiết
+function showDetail(i) {
+  let b = books[i];
+
+  document.getElementById("list").style.display = "none";
+  document.getElementById("detail").style.display = "block";
+
+  document.getElementById("detail").innerHTML = `
+    <h2>${b.title}</h2>
+    <p>${b.summary}</p>
+    <p>👉 Gợi ý: ${b.suggest.join(", ")}</p>
+    <button onclick="back()">⬅ Quay lại</button>
+  `;
+}
+
+// Quay lại
+function back() {
+  document.getElementById("detail").style.display = "none";
+  document.getElementById("list").style.display = "grid";
+}
+
+// Tìm kiếm
+function searchBook(keyword) {
+  let filtered = books.filter(b =>
+    b.title.toLowerCase().includes(keyword.toLowerCase())
+  );
+  showBooks(filtered);
+}
+
+// Load ban đầu
+showBooks(books);
+</script>
+
+</body>
+</html>
